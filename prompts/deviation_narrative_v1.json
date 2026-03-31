@@ -1,0 +1,48 @@
+{
+  "version": "v1",
+  "name": "偏离叙事生成模板 v1",
+  "description": "基础版偏离叙事生成 Prompt 模板，用于生成临床路径偏离的结构化叙事报告",
+  "template": "分析以下临床路径偏离事件，生成结构化的叙事报告。\n\n## 患者信息\n{{patient_info}}\n\n## 诊断\n{{diagnosis}}\n\n## 路径信息\n{{pathway_info}}\n路径阶段项目数：{{items_in_stage}}，已完成：{{items_completed}}\n\n## 偏离详情\n{{deviation_info}}\n\n## 项目信息\n{{item_info}}\n\n## 相邻项目状态\n{{adjacent_info}}\n\n## 输出要求\n请以 JSON 格式输出，包含以下字段：\n- reason: 偏离的可能原因分析（临床角度，2-3句话）\n- background: 偏离的临床背景和上下文（1-2句话）\n- risk_level: 风险等级描述（高/中/低风险，简要说明）\n- suggestion: 建议的后续处理措施（2-3条具体建议）\n\n请只输出 JSON，不要有其他内容。",
+  "variables": [
+    {
+      "name": "patient_info",
+      "description": "患者基础信息",
+      "example": "患者姓名：张三，年龄：65岁，性别：男，住院第3天"
+    },
+    {
+      "name": "diagnosis",
+      "description": "诊断列表",
+      "example": "急性阑尾炎, 局限性腹膜炎"
+    },
+    {
+      "name": "pathway_info",
+      "description": "路径信息",
+      "example": "临床路径：急性阑尾炎临床路径，当前阶段：入院检查"
+    },
+    {
+      "name": "items_in_stage",
+      "description": "该阶段总项目数",
+      "example": "5"
+    },
+    {
+      "name": "items_completed",
+      "description": "该阶段已完成项目数",
+      "example": "3"
+    },
+    {
+      "name": "deviation_info",
+      "description": "偏离详情",
+      "example": "偏离类型：遗漏项目，描述：住院第2天应执行的腹部CT检查未执行，严重程度：高"
+    },
+    {
+      "name": "item_info",
+      "description": "路径项目信息",
+      "example": "路径项目：腹部CT检查（类型：examination，必选：是）"
+    },
+    {
+      "name": "adjacent_info",
+      "description": "相邻项目执行状态",
+      "example": "已执行的相邻项目：血常规检查，心电图检查；待执行或已执行的相邻项目：凝血功能检查"
+    }
+  ]
+}

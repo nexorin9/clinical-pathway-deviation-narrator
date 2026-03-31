@@ -1,0 +1,25 @@
+[
+  {
+    "patient_id": "P003",
+    "name": "王五",
+    "age": 55,
+    "gender": "男",
+    "admission_date": "2026-03-03",
+    "discharge_date": "2026-03-12",
+    "diagnosis": ["急性阑尾炎"],
+    "pathway_id": "CW001",
+    "executed_items": [
+      {"name": "血常规检查", "item_type": "lab_test", "execution_day": 1, "execution_order": 1, "execution_time": "2026-03-03 08:30:00", "notes": null},
+      {"name": "尿常规检查", "item_type": "lab_test", "execution_day": 1, "execution_order": 2, "execution_time": "2026-03-03 09:00:00", "notes": null},
+      {"name": "腹部超声", "item_type": "examination", "execution_day": 1, "execution_order": 3, "execution_time": "2026-03-03 10:00:00", "notes": null},
+      {"name": "静脉补液", "item_type": "medication", "execution_day": 1, "execution_order": 4, "execution_time": "2026-03-03 11:00:00", "notes": "仅口服补液未静脉"},
+      {"name": "腹部CT", "item_type": "examination", "execution_day": 2, "execution_order": 1, "execution_time": "2026-03-04 15:00:00", "notes": "额外检查"},
+      {"name": "阑尾切除术", "item_type": "surgery", "execution_day": 5, "execution_order": 1, "execution_time": "2026-03-07 09:00:00", "notes": "手术延迟2天"},
+      {"name": "术后抗感染", "item_type": "medication", "execution_day": 5, "execution_order": 2, "execution_time": "2026-03-07 14:00:00", "notes": "使用高级抗生素"},
+      {"name": "切口换药", "item_type": "nursing", "execution_day": 7, "execution_order": 1, "execution_time": "2026-03-08 08:00:00", "notes": null},
+      {"name": "术后血常规", "item_type": "lab_test", "execution_day": 7, "execution_order": 2, "execution_time": "2026-03-08 08:30:00", "notes": null},
+      {"name": "出院评估", "item_type": "assessment", "execution_day": 9, "execution_order": 1, "execution_time": "2026-03-10 10:00:00", "notes": "延迟出院"}
+    ],
+    "notes": null
+  }
+]

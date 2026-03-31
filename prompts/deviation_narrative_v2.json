@@ -1,0 +1,89 @@
+{
+  "version": "v2",
+  "name": "偏离叙事生成模板 v2",
+  "description": "增强版偏离叙事生成 Prompt 模板，包含更详细的临床背景和风险评估指导",
+  "system_prompt": "你是一位专业的临床路径质控专家，负责分析偏离原因并提供建议。你的分析应基于临床证据，结合实际诊疗情况，给出客观、可操作的建议。",
+  "template": "## 任务\n分析以下临床路径偏离事件，生成结构化的叙事报告。\n\n## 患者信息\n{{patient_info}}\n\n## 诊断\n{{diagnosis}}\n\n## 路径信息\n{{pathway_name}}（共{{total_days}}天）\n当前阶段：{{pathway_stage}}（第{{stage_start_day}}-{{stage_end_day}}天）\n阶段总项目：{{items_in_stage}}，已完成：{{items_completed}}\n\n## 偏离详情\n- 偏离类型：{{deviation_type}}\n- 偏离描述：{{deviation_description}}\n- 偏离时机：住院第{{timing}}天\n- 严重程度：{{severity}}\n\n## 相关项目\n{{item_info}}\n\n## 相邻项目执行状态\n{{adjacent_info}}\n\n## 关联偏离\n{{related_deviations_info}}\n\n## 输出要求\n请严格以 JSON 格式输出，包含以下字段：\n{\n  \"reason\": \"偏离的可能原因分析（临床角度，2-3句话，描述最可能的原因）\",\n  \"background\": \"偏离的临床背景和上下文（1-2句话，说明与诊疗计划的关系）\",\n  \"risk_level\": \"风险等级描述（格式：'高/中/低风险：简要说明'）\",\n  \"suggestion\": \"建议的后续处理措施（2-3条具体可执行的建议）\"\n}\n\n只输出 JSON，不要有其他内容。",
+  "variables": [
+    {
+      "name": "patient_info",
+      "description": "患者基础信息（姓名、年龄、性别、住院天数）",
+      "example": "张三，65岁，男，住院第3天"
+    },
+    {
+      "name": "diagnosis",
+      "description": "诊断列表",
+      "example": "急性阑尾炎、局限性腹膜炎"
+    },
+    {
+      "name": "pathway_name",
+      "description": "临床路径名称",
+      "example": "急性阑尾炎临床路径"
+    },
+    {
+      "name": "total_days",
+      "description": "路径总天数",
+      "example": "7"
+    },
+    {
+      "name": "pathway_stage",
+      "description": "当前阶段名称",
+      "example": "入院检查"
+    },
+    {
+      "name": "stage_start_day",
+      "description": "阶段起始天数",
+      "example": "1"
+    },
+    {
+      "name": "stage_end_day",
+      "description": "阶段结束天数",
+      "example": "2"
+    },
+    {
+      "name": "items_in_stage",
+      "description": "该阶段总项目数",
+      "example": "5"
+    },
+    {
+      "name": "items_completed",
+      "description": "该阶段已完成项目数",
+      "example": "3"
+    },
+    {
+      "name": "deviation_type",
+      "description": "偏离类型",
+      "example": "遗漏项目"
+    },
+    {
+      "name": "deviation_description",
+      "description": "偏离描述",
+      "example": "住院第2天应执行的腹部CT检查未执行"
+    },
+    {
+      "name": "timing",
+      "description": "偏离发生时机",
+      "example": "2"
+    },
+    {
+      "name": "severity",
+      "description": "严重程度",
+      "example": "高"
+    },
+    {
+      "name": "item_info",
+      "description": "路径项目详细信息",
+      "example": "路径项目：腹部CT检查（类型：检查，必选：是）"
+    },
+    {
+      "name": "adjacent_info",
+      "description": "相邻项目执行状态",
+      "example": "已执行：血常规、心电图；待执行：凝血功能"
+    },
+    {
+      "name": "related_deviations_info",
+      "description": "关联偏离信息",
+      "example": "无"
+    }
+  ]
+}
